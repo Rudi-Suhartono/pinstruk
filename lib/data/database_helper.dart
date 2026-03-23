@@ -46,16 +46,86 @@ class DatabaseHelper {
 
   Future<void> saveFullOrder(Customers customer, List<Items> items) async {
     final db = await instance.database;
+    final customerTable = 'customers';
+    final itemTable = 'items';
 
     await db.transaction((txn) async {
-      int orderId = await txn.insert('customers', customer.toMap());
+      int orderId = await txn.insert(customerTable, customer.toMap());
 
       for (var item in items) {
         Map<String, dynamic> itemMap = item.toMap();
         itemMap['order_id'] = orderId;
 
-        await txn.insert('items', itemMap);
+        await txn.insert(itemTable, itemMap);
       }
     });
+  }
+
+  Future<Map<String, dynamic>?> getRecordById(
+    int customerId,
+  ) async {
+    final db = await instance.database;
+    final customerTable = 'customers';
+    final itemTable = 'items';
+
+    List<Map<String, dynamic>> customerMaps = await db.query(
+      customerTable,
+      where: 'id = ?',
+      whereArgs: [customerId],
+      limit: 1,
+    );
+
+    if (customerMaps.isEmpty) return null;
+
+    List<Map<String, dynamic>> itemMaps = await db.query(
+      itemTable,
+      where: 'order_id = ?',
+      whereArgs: [customerId]
+    );
+
+    Map<String, dynamic> fullData = {
+      'id': customerMaps.first['id'],
+      'customer_name': customerMaps.first['customer_name'],
+      'customer_address': customerMaps.first['customer_address'],
+      'total_price': customerMaps.first['total_price'],
+      'items': itemMaps, 
+    };
+
+    return fullData;
+  }
+
+  Future<List<Map<String, dynamic>>> getCustomersByDate(String nowTime) async {
+    final db = await instance.database;
+    final customerTable = 'customers';
+
+    final results = await db.query(
+      customerTable,
+      where: 'date = ?',
+      whereArgs: [nowTime],
+    );
+
+    return results;
+  }
+
+  Future<void> deleteCustomerData(int customerId) async {
+    final db = await instance.database;
+    const customerTable = 'customers';
+    const itemTable = 'items';
+
+    await db.transaction((txn) async {
+      await txn.delete(
+        itemTable,
+        where: 'order_id = ?',
+        whereArgs: [customerId],
+      );
+
+      await txn.delete(
+        customerTable,
+        where: 'id = ?',
+        whereArgs: [customerId],
+      );
+    });
+
+    print('Semua data terkait customer $customerId berhasil dihapus.');
   }
 }

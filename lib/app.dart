@@ -12,13 +12,13 @@ class MyApp extends StatelessWidget{
       title: 'PinStruk',
       theme: ThemeData(
         useMaterial3: true,
-        scaffoldBackgroundColor: const Color.fromARGB(255, 249, 242, 240),
+        scaffoldBackgroundColor: const Color.fromARGB(255, 244, 227, 203), //255, 249, 242, 240
         colorScheme: const ColorScheme.light(
           primary: Color.fromARGB(255, 0, 0, 0),
           surface: Color.fromARGB(255, 246, 240, 238),
-          surfaceContainerLow: Color.fromARGB(255, 244, 233, 224),
-          surfaceContainer: Color.fromARGB(255, 239, 226, 222),
-          surfaceContainerHigh: Color.fromARGB(255, 246, 240, 238),
+          surfaceContainerLow: Color.fromARGB(255, 249, 242, 240), //255, 244, 233, 224
+          surfaceContainer: Color.fromARGB(255, 249, 242, 240),
+          surfaceContainerHigh: Color.fromARGB(255, 249, 242, 240),
         )
       ),
       darkTheme: ThemeData(
