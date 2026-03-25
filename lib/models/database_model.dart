@@ -3,7 +3,7 @@ class Customers {
   final String customer_name;
   final String customer_address;
   final String date;
-  final double total_price;
+  final int total_price;
 
   Customers({
     this.id,
@@ -39,7 +39,7 @@ class Items {
   final int order_id;
   final String item_name;
   final String quantity;
-  final double price;
+  final int price;
   final String date;
 
   Items({

@@ -26,7 +26,7 @@ class DatabaseHelper {
         customer_name TEXT NOT NULL,
         customer_address TEXT,
         date TEXT NOT NULL,
-        total_price REAL NOT NULL
+        total_price INTEGER NOT NULL
       )
   ''');
 
@@ -36,7 +36,7 @@ class DatabaseHelper {
         order_id INTEGER NOT NULL,
         item_name TEXT NOT NULL,
         quantity TEXT NOT NULL,
-        price REAL NOT NULL,
+        price INTEGER NOT NULL,
         date TEXT NOT NULL,
         FOREIGN KEY (order_id) REFERENCES orders (id) ON DELETE CASCADE
       )

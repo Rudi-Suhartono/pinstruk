@@ -4,7 +4,7 @@ import 'package:pinstruk/models/database_model.dart';
 
 class ItemInput {
   final TextEditingController nameController = TextEditingController();
-  final TextEditingController qtyController = TextEditingController(text: "1");
+  final TextEditingController qtyController = TextEditingController();
   final TextEditingController priceController = TextEditingController(text: "0");
 
   void dispose() {
@@ -29,11 +29,11 @@ void SaveToDatabase(CustomerInput customerInput, List<ItemInput> _itemInputs) as
   String name = customerInput.name.text;
   String address = customerInput.address.text;
 
-  double totalPrice = 0;
+  int totalPrice = 0;
   List<Items> fixedItemList = [];
 
   for (var input in _itemInputs) {
-    double prices = double.tryParse(input.priceController.text) ?? 0;
+    int prices = int.tryParse(input.priceController.text) ?? 0;
 
     fixedItemList.add(Items(
       order_id: 0, 

@@ -58,7 +58,6 @@ class ItemCard extends StatelessWidget {
           flex: 1,
           child: TextFormField(
             controller: item.qtyController,
-            keyboardType: TextInputType.number,
             decoration: const InputDecoration(labelText: "Qty"),
           ),
         ),

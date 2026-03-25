@@ -60,6 +60,7 @@ class _StructScreenState extends State<StructScreen> {
               child: ElevatedButton(
                 onPressed: () {
                   SaveToDatabase(_customerInput, _itemInputs);
+                  Navigator.pop(context);
                 },
                 child: Text('Save to Databse')
               ),

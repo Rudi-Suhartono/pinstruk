@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pinstruk/data/database_helper.dart';
+import 'package:pinstruk/screens/struct_image.dart';
 import 'package:pinstruk/screens/struct_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -64,8 +65,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 final item = customers[index];
                 return ListTile(
                   title: Text(item['customer_name']),
-                  onTap: () {
-                    // Navigasi ke Struk menggunakan item['id']
+                  onTap: () async {
+                    await Navigator.push(
+                      context, 
+                      MaterialPageRoute(builder: (context) => StructImage(id: item['id'])),
+                    );
+                    setState(() {
+                      
+                    });
                   },
                 );
               },
