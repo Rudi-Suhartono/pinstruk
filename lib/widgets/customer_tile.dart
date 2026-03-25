@@ -22,7 +22,7 @@ class CustomerTile extends StatelessWidget {
         spacing: 12,
         children: [
           IconButton(
-            icon: const Icon(Icons.info_outline, color: Colors.blue), // Contoh tombol ke page khusus
+            icon: const Icon(Icons.edit), // Contoh tombol ke page khusus
             onPressed: onActionPressed,
           ),
           const Icon(Icons.chevron_right),

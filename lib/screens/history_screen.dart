@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pinstruk/data/database_helper.dart';
-import 'package:pinstruk/screens/struct_image.dart';
+import 'package:pinstruk/screens/receipt_image.dart';
 import 'package:pinstruk/widgets/customer_history_card.dart';
 
 class HistoryScreen extends StatefulWidget{
@@ -80,7 +80,7 @@ class _ListOfCustomersState extends State<ListOfCustomers> {
           onTap: () async {
             await Navigator.push(
               context, 
-              MaterialPageRoute(builder: (context) => StructImage(id: item['id'])),
+              MaterialPageRoute(builder: (context) => ReceiptImage(id: item['id'])),
             );
             widget.onDelete(); // Refresh saat kembali dari detail
           },

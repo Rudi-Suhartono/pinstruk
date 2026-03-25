@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:pinstruk/data/database_helper.dart';
-import 'package:pinstruk/screens/struct_image.dart';
-import 'package:pinstruk/screens/struct_screen.dart';
+import 'package:pinstruk/screens/edit_receipt_screen.dart';
+import 'package:pinstruk/screens/receipt_image.dart';
+import 'package:pinstruk/screens/receipt_screen.dart';
 import 'package:pinstruk/widgets/customer_tile.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -32,7 +33,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 width: double.infinity,
                 child: ElevatedButton.icon(
                   onPressed: () async {
-                    await Navigator.push(context, MaterialPageRoute(builder: (context) => StructScreen()));
+                    await Navigator.push(context, MaterialPageRoute(builder: (context) => ReceiptScreen()));
                     _refresh(); // Refresh list setelah buat struk baru
                   },
                   icon: const Icon(Icons.add),
@@ -74,16 +75,19 @@ class _HomeScreenState extends State<HomeScreen> {
                 return CustomerTile(
                   item: item,
                   onActionPressed: () async {
-                    await Navigator.push(
-                      context, 
-                      MaterialPageRoute(builder: (context) => StructImage(id: item['id'])),
+                    final result = await Navigator.push(
+                        context, 
+                        MaterialPageRoute(builder: (context) => EditReceiptScreen(customerId: item['id'])),
                     );
-                    _refresh();
+
+                    if (result == true) {
+                      _refresh();
+                    }
                   },
                   onTap: () async {
                     await Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => StructImage(id: item['id'])),
+                      MaterialPageRoute(builder: (context) => ReceiptImage(id: item['id'])),
                     );
                     _refresh(); // Refresh jika ada perubahan di halaman detail
                   },

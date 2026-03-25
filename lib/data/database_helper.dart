@@ -50,7 +50,6 @@ class DatabaseHelper {
         FOREIGN KEY (order_id) REFERENCES customers (id) ON DELETE CASCADE
       )
   ''');
-
   }
 
   Future<void> saveFullOrder(Customers customer, List<Items> items) async {
@@ -139,5 +138,38 @@ class DatabaseHelper {
   Future<List<Map<String, dynamic>>> getAllRecords() async {
     final db = await instance.database;
     return await db.query('customers');
+  }
+
+  Future<void> updateCustomerData(Customers customer, List<Items> items) async {
+    final db = await instance.database;
+    final customerTable = 'customers';
+    final itemTable = 'items';
+
+    // Menggunakan transaction agar jika salah satu gagal, semua dibatalkan (aman)
+    await db.transaction((txn) async {
+      // 1. Update data Customer
+      await txn.update(
+        customerTable,
+        customer.toMap(),
+        where: 'id = ?',
+        whereArgs: [customer.id], // Pastikan model Customer punya field id
+      );
+
+      // 2. Hapus semua items lama berdasarkan order_id (customer.id)
+      await txn.delete(
+        itemTable,
+        where: 'order_id = ?',
+        whereArgs: [customer.id],
+      );
+
+      // 3. Masukkan daftar items yang baru
+      for (var item in items) {
+        // Pastikan order_id item diatur ke id customer yang sedang diupdate
+        final itemMap = item.toMap();
+        itemMap['order_id'] = customer.id; 
+
+        await txn.insert(itemTable, itemMap);
+      }
+    });
   }
 }

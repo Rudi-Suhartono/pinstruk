@@ -3,9 +3,15 @@ import 'package:pinstruk/data/database_helper.dart';
 import 'package:pinstruk/models/database_model.dart';
 
 class ItemInput {
-  final TextEditingController nameController = TextEditingController();
-  final TextEditingController qtyController = TextEditingController();
-  final TextEditingController priceController = TextEditingController(text: "0");
+  final TextEditingController nameController;
+  final TextEditingController qtyController;
+  final TextEditingController priceController;
+
+  // Modify the constructor to accept optional initial values
+  ItemInput({String? initialName, String? initialQty, String? initialPrice}) 
+      : nameController = TextEditingController(text: initialName ?? ""),
+        qtyController = TextEditingController(text: initialQty ?? ""),
+        priceController = TextEditingController(text: initialPrice ?? "0");
 
   void dispose() {
     nameController.dispose();
@@ -15,8 +21,12 @@ class ItemInput {
 }
 
 class CustomerInput {
-  final TextEditingController name = TextEditingController();
-  final TextEditingController address = TextEditingController();
+  final TextEditingController name;
+  final TextEditingController address;
+
+  CustomerInput({String? initialName, String? initialAddress})
+    : name = TextEditingController(text: initialName ?? ""),
+      address = TextEditingController(text: initialAddress ?? "");
 
   void dispose() {
     name.dispose();
@@ -24,34 +34,55 @@ class CustomerInput {
   }
 }
 
-void SaveToDatabase(CustomerInput customerInput, List<ItemInput> _itemInputs) async {
-
+Future<Map<String, dynamic>> _prepareOrderData(
+    int? id, CustomerInput customerInput, List<ItemInput> itemInputs) async {
+  
   String name = customerInput.name.text;
   String address = customerInput.address.text;
+  String currentDate = DateTime.now().toIso8601String().substring(0, 10);
 
   int totalPrice = 0;
-  List<Items> fixedItemList = [];
+  List<Items> items = [];
 
-  for (var input in _itemInputs) {
-    int prices = int.tryParse(input.priceController.text) ?? 0;
+  for (var input in itemInputs) {
+    int price = int.tryParse(input.priceController.text) ?? 0;
 
-    fixedItemList.add(Items(
-      order_id: 0, 
-      item_name: input.nameController.text, 
-      quantity: input.qtyController.text, 
-      price: prices, 
-      date: DateTime.now().toIso8601String().substring(0, 10),
+    items.add(Items(
+      order_id: id ?? 0, 
+      item_name: input.nameController.text,
+      quantity: input.qtyController.text,
+      price: price,
+      date: currentDate,
     ));
 
-    totalPrice += prices;
+    totalPrice += price;
   }
 
-  final customerData = Customers(
-    customer_name: name, 
-    customer_address: address, 
-    date: DateTime.now().toIso8601String().substring(0, 10), 
+  final customer = Customers(
+    id: id, // Bisa null jika data baru
+    customer_name: name,
+    customer_address: address,
+    date: currentDate,
     total_price: totalPrice,
   );
 
-  await DatabaseHelper.instance.saveFullOrder(customerData, fixedItemList);
+  return {'customer': customer, 'items': items};
+}
+
+void saveToDatabase(CustomerInput customerInput, List<ItemInput> itemInputs) async {
+  final prepared = await _prepareOrderData(null, customerInput, itemInputs);
+  
+  await DatabaseHelper.instance.saveFullOrder(
+    prepared['customer'] as Customers, 
+    prepared['items'] as List<Items>
+  );
+}
+
+Future<void> confirmChange(int existingId, CustomerInput customerInput, List<ItemInput> itemInputs) async {
+  final prepared = await _prepareOrderData(existingId, customerInput, itemInputs);
+  
+  await DatabaseHelper.instance.updateCustomerData(
+    prepared['customer'] as Customers, 
+    prepared['items'] as List<Items>
+  );
 }

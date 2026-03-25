@@ -3,16 +3,16 @@ import 'package:pinstruk/logic/struct_input.dart';
 import 'package:pinstruk/widgets/customer_header_delegate.dart';
 import 'package:pinstruk/widgets/item_card.dart';
 
-class StructScreen extends StatefulWidget {
-  StructScreen ({
+class ReceiptScreen extends StatefulWidget {
+  ReceiptScreen ({
     super.key,
   });
 
   @override
-  State<StructScreen> createState() => _StructScreenState();
+  State<ReceiptScreen> createState() => _ReceiptScreenState();
 }
 
-class _StructScreenState extends State<StructScreen> {
+class _ReceiptScreenState extends State<ReceiptScreen> {
   final List<ItemInput> _itemInputs = [];
   final CustomerInput _customerInput = CustomerInput();
 
@@ -59,7 +59,7 @@ class _StructScreenState extends State<StructScreen> {
               padding: const EdgeInsets.all(16),
               child: ElevatedButton(
                 onPressed: () {
-                  SaveToDatabase(_customerInput, _itemInputs);
+                  saveToDatabase(_customerInput, _itemInputs);
                   Navigator.pop(context);
                 },
                 child: Text('Save to Databse')

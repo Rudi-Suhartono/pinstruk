@@ -18,8 +18,8 @@ Future<void> exportToImage(
     final pngBytes = byteData.buffer.asUint8List();
 
     // Path yang diinginkan
-    final dirPath = '/storage/emulated/0/Pictures/pinstruk';
-    // final dirPath = '/home/rudy/Documents';
+    // final dirPath = '/storage/emulated/0/Pictures/pinstruk';
+    final dirPath = '/home/rudy/Documents';
     final directory = Directory(dirPath);
 
     // Buat folder jika belum ada
@@ -36,7 +36,6 @@ Future<void> exportToImage(
       SnackBar(content: Text('Gambar disimpan di: $filePath')),
     );
   } catch (e) {
-    print("Error saat export: $e");
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text('Gagal menyimpan gambar: $e')),
     );
