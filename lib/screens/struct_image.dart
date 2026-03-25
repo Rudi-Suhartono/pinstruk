@@ -41,24 +41,10 @@ class _StructImageState extends State<StructImage> {
       appBar: AppBar(title: const Text('Detail Orderan')),
       body: Column(
         children: [
-          // Expanded supaya ukuran bisa dipastikan untuk RepaintBoundary
-          Expanded(
-            child: RepaintBoundary(
-              key: _globalKey,
-              child: Container(
-                margin: const EdgeInsets.all(16),
-                decoration: BoxDecoration(color: cs.surfaceContainer),
-                child: FutureBuilder<Map<String, dynamic>?>(
-                  future: DatabaseHelper.instance.getRecordById(widget.id),
-                  builder: _buildContent,
-                ),
-              ),
-            ),
-          ),
+          MainContent(cs),
 
           const SizedBox(height: 16),
 
-          // Tombol Export
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: ElevatedButton.icon(
@@ -72,5 +58,21 @@ class _StructImageState extends State<StructImage> {
         ],
       ),
     );
+  }
+
+  Expanded MainContent(ColorScheme cs) {
+    return Expanded(
+          child: RepaintBoundary(
+            key: _globalKey,
+            child: Container(
+              margin: const EdgeInsets.all(16),
+              decoration: BoxDecoration(color: cs.surfaceContainer),
+              child: FutureBuilder<Map<String, dynamic>?>(
+                future: DatabaseHelper.instance.getRecordById(widget.id),
+                builder: _buildContent,
+              ),
+            ),
+          ),
+        );
   }
 }

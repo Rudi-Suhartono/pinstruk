@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -19,8 +18,8 @@ Future<void> exportToImage(
     final pngBytes = byteData.buffer.asUint8List();
 
     // Path yang diinginkan
-    // final dirPath = '/storage/emulated/0/Pictures/pinstruk';
-    final dirPath = '/home/rudy/Documents';
+    final dirPath = '/storage/emulated/0/Pictures/pinstruk';
+    // final dirPath = '/home/rudy/Documents';
     final directory = Directory(dirPath);
 
     // Buat folder jika belum ada

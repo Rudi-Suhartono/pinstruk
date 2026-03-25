@@ -11,12 +11,21 @@ class DatabaseHelper {
     if (_database != null) return _database!;
       _database = await _initDB('struct.db');
       return _database!;
-    }
+  }
+
+  Future _onConfigure(Database db) async {
+    await db.execute('PRAGMA foreign_keys = ON');
+  }
 
   Future<Database> _initDB(String filePath) async {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, filePath);
-    return await openDatabase(path, version: 1, onCreate: _createDB);
+    return await openDatabase(
+      path, 
+      version: 2, 
+      onCreate: _createDB, 
+      onConfigure: _onConfigure
+    );
   }
 
   Future _createDB(Database db, int version) async {
@@ -38,7 +47,7 @@ class DatabaseHelper {
         quantity TEXT NOT NULL,
         price INTEGER NOT NULL,
         date TEXT NOT NULL,
-        FOREIGN KEY (order_id) REFERENCES orders (id) ON DELETE CASCADE
+        FOREIGN KEY (order_id) REFERENCES customers (id) ON DELETE CASCADE
       )
   ''');
 
@@ -125,7 +134,10 @@ class DatabaseHelper {
         whereArgs: [customerId],
       );
     });
+  }
 
-    print('Semua data terkait customer $customerId berhasil dihapus.');
+  Future<List<Map<String, dynamic>>> getAllRecords() async {
+    final db = await instance.database;
+    return await db.query('customers');
   }
 }
