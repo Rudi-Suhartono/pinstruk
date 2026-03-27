@@ -59,7 +59,12 @@ class DatabaseService {
 
   Future<List<Map<String, dynamic>>> getCustomersByDate(String date) async {
     final db = await _dbHelper.database;
-    return await db.query('customers', where: 'date = ?', whereArgs: [date]);
+    return await db.query(
+      'customers', 
+      where: 'date = ?', 
+      whereArgs: [date],
+      orderBy: 'is_exported ASC'
+    );
   }
 
   Future<void> deleteCustomerData(int customerId) async {
@@ -125,5 +130,15 @@ class DatabaseService {
         whereArgs: [item.id], // Sekarang item.id tidak null karena terbawa dari atas
       );
     });
+  }
+
+  Future<void> markAsExported(int customerId) async {
+    final db = await _dbHelper.database;
+    await db.update(
+      'customers',
+      {'is_exported': 1},
+      where: 'id = ?',
+      whereArgs: [customerId],
+    );
   }
 }

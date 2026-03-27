@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:pinstruk/data/database_service.dart';
-import 'package:pinstruk/models/database_model.dart';
 import 'package:pinstruk/screens/edit_receipt_screen.dart';
 import 'package:pinstruk/screens/receipt_image.dart';
 import 'package:pinstruk/screens/receipt_screen.dart';

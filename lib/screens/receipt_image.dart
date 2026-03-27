@@ -15,6 +15,7 @@ class ReceiptImage extends StatefulWidget {
 class _ReceiptImageState extends State<ReceiptImage> {
   final GlobalKey _globalKey = GlobalKey();
   final DatabaseService _dbService = DatabaseService();
+  void _refresh() => setState(() {});
 
   @override
   Widget build(BuildContext context) {
@@ -43,15 +44,24 @@ class _ReceiptImageState extends State<ReceiptImage> {
                     ExportOption(
                       icon: Icons.save_alt,
                       title: 'Simpan ke Internal',
-                      onTap: () => exportToImage(context, _globalKey),
+                      onTap: () async {
+                        exportToImage(context, _globalKey);
+                        await _dbService.markAsExported(widget.id);
+                        _refresh();
+                      },
                     ),
                     ExportOption(
                       icon: Icons.share,
                       title: 'Kirim via WhatsApp / Lainnya',
-                      onTap: () => shareImage(context, _globalKey),
+                      onTap: () async {
+                        shareImage(context, _globalKey);
+                        await _dbService.markAsExported(widget.id);
+                        _refresh();
+                      },
                     ),
                   ],
                 );
+
               },
               icon: const Icon(Icons.save_alt),
               label: const Text('Export ke PNG'),

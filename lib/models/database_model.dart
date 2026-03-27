@@ -6,6 +6,7 @@ class Customers {
   final String? customer_address;
   final String? date;
   final int? total_price;
+  final int? is_exported;
 
   Customers({
     this.id,
@@ -13,6 +14,7 @@ class Customers {
     this.customer_address,
     this.date,
     this.total_price,
+    this.is_exported
   });
 
   // Fungsi sakti untuk copy data lama dan ganti yang baru saja
@@ -22,6 +24,7 @@ class Customers {
     String? customer_address,
     String? date,
     int? total_price,
+    int? is_exported
   }) {
     return Customers(
       id: id ?? this.id,
@@ -29,6 +32,7 @@ class Customers {
       customer_address: customer_address ?? this.customer_address,
       date: date ?? this.date,
       total_price: total_price ?? this.total_price,
+      is_exported: is_exported ?? this.is_exported
     );
   }
 
@@ -40,6 +44,7 @@ class Customers {
     if (customer_address != null) map['customer_address'] = customer_address;
     if (date != null) map['date'] = date;
     if (total_price != null) map['total_price'] = total_price;
+    if (is_exported != null) map['is_exported'] = is_exported;
     return map;
   }
 }

@@ -132,10 +132,6 @@ class _EditReceiptScreenState extends State<EditReceiptScreen> {
                   ),
                   onPressed: () async {
                     await confirmChange(widget.customerId, _customerInput, _itemInputs);
-                    
-                    if (mounted) {
-                      Navigator.pop(context, true);
-                    }
                   },
                   child: const Text('Simpan Perubahan')
                 ),

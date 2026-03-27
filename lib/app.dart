@@ -35,7 +35,7 @@ class MyApp extends StatelessWidget{
           surfaceContainerHigh: Color(0xFF333333),
         ),
       ),
-      themeMode: ThemeMode.dark,
+      themeMode: ThemeMode.light,
       home: MyHomePage(),
     );
   }
