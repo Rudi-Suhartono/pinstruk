@@ -112,28 +112,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         trailing: Icon(Icons.chevron_right, color: cs.onSurfaceVariant),
         onTap: () async {
-        showDialog(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: const Text("Hapus Data?"),
-            content: const Text("Semua data transaksi dan pelanggan akan dihapus permanen."),
-            actions: [
-              TextButton(onPressed: () => Navigator.pop(context), child: const Text("Batal")),
-              TextButton(
-                onPressed: () async {
-                  await DatabaseHelper.instance.clearAllData();
-                  if (context.mounted) {
-                    Navigator.pop(context);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text("Database telah dikosongkan")),
-                    );
-                  }
-                },
-                child: const Text("Hapus", style: TextStyle(color: Colors.red)),
-              ),
-            ],
-          ),
-        );
+          showDialog(
+            context: context,
+            builder: (context) => AlertDialog(
+              title: const Text("Hapus Data?"),
+              content: const Text("Semua data transaksi dan pelanggan akan dihapus permanen."),
+              actions: [
+                TextButton(onPressed: () => Navigator.pop(context), child: const Text("Batal")),
+                TextButton(
+                  onPressed: () async {
+                    await DatabaseHelper.instance.clearAllData();
+                    if (context.mounted) {
+                      Navigator.pop(context);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text("Database telah dikosongkan")),
+                      );
+                    }
+                  },
+                  child: const Text("Hapus", style: TextStyle(color: Colors.red)),
+                ),
+              ],
+            ),
+          );
         },
       ),
     );

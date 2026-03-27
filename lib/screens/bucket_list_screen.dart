@@ -81,9 +81,20 @@ class _BucketListScreenState extends State<BucketListScreen> {
           itemBuilder: (context, index) {
             final item = items[index]; // Sekarang 'item' adalah objek dari class Items
             return ListTile(
-              leading: CircleAvatar(backgroundColor: (item.is_purchased == 1) ? Colors.green : Colors.yellow),
+              leading: CircleAvatar(
+                backgroundColor: (item.is_purchased == 1) ? Colors.green : const Color.fromARGB(255, 234, 170, 51),
+                child: Text(
+                  (index + 1).toString(),
+                ),
+              ),
               // 2. Akses data menggunakan titik (.), bukan kurung siku ['name']
-              title: Text("${item.item_name}, ${item.quantity}"),
+              title: Text(
+                (item.is_purchased == 1) ? "${item.item_name}, ${item.quantity}. Sudah dibeli" : "${item.item_name}, ${item.quantity}",
+                style: TextStyle(
+                  fontWeight: (item.is_purchased == 1) ? FontWeight.bold : FontWeight.normal,
+                  fontSize: 16
+                ),
+              ),
               trailing: Icon(
                 Icons.shopping_bag,
                 color: Theme.of(context).colorScheme.onSurfaceVariant,

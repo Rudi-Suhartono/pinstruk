@@ -18,10 +18,11 @@ class CustomerTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool isExported = item['is_exported'] == 1;
     int listNum = index + 1;
     return ListTile(
       leading: CircleAvatar(
-        backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+        backgroundColor: isExported ? Colors.green : Theme.of(context).colorScheme.primaryContainer,
         child: Text(
           listNum.toString(),
           style: TextStyle(color: Theme.of(context).colorScheme.onPrimaryContainer),
