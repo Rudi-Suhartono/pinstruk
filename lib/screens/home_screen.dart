@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:pinstruk/data/database_helper.dart';
+import 'package:pinstruk/data/database_service.dart';
+import 'package:pinstruk/models/database_model.dart';
 import 'package:pinstruk/screens/edit_receipt_screen.dart';
 import 'package:pinstruk/screens/receipt_image.dart';
 import 'package:pinstruk/screens/receipt_screen.dart';
@@ -15,7 +16,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // Fungsi untuk trigger refresh FutureBuilder
+  final DatabaseService _dbService = DatabaseService();
   void _refresh() => setState(() {});
 
   @override
@@ -24,6 +25,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final cs = Theme.of(context).colorScheme;
 
     return Scaffold(
+      appBar: AppBar(
+        title: Text('Home'),
+      ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -57,7 +61,7 @@ class _HomeScreenState extends State<HomeScreen> {
           borderRadius: BorderRadius.circular(12),
         ),
         child: FutureBuilder<List<Map<String, dynamic>>>(
-          future: DatabaseHelper.instance.getCustomersByDate(nowDate),
+          future: _dbService.getCustomersByDate(nowDate),
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(child: CircularProgressIndicator());
@@ -74,6 +78,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 final item = customers[index];
                 return CustomerTile(
                   item: item,
+                  index: index,
                   onActionPressed: () async {
                     final result = await Navigator.push(
                         context, 

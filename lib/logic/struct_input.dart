@@ -1,14 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:pinstruk/data/database_helper.dart';
+import 'package:pinstruk/data/database_service.dart';
 import 'package:pinstruk/models/database_model.dart';
 
 class ItemInput {
+  final int isPurchased;
   final TextEditingController nameController;
   final TextEditingController qtyController;
   final TextEditingController priceController;
 
   // Modify the constructor to accept optional initial values
-  ItemInput({String? initialName, String? initialQty, String? initialPrice}) 
+  ItemInput({
+    this.isPurchased = 0, 
+    String? initialName, 
+    String? initialQty, 
+    String? initialPrice
+    }) 
       : nameController = TextEditingController(text: initialName ?? ""),
         qtyController = TextEditingController(text: initialQty ?? ""),
         priceController = TextEditingController(text: initialPrice ?? "0");
@@ -53,6 +59,7 @@ Future<Map<String, dynamic>> _prepareOrderData(
       quantity: input.qtyController.text,
       price: price,
       date: currentDate,
+      is_purchased: input.isPurchased,
     ));
 
     totalPrice += price;
@@ -71,8 +78,9 @@ Future<Map<String, dynamic>> _prepareOrderData(
 
 void saveToDatabase(CustomerInput customerInput, List<ItemInput> itemInputs) async {
   final prepared = await _prepareOrderData(null, customerInput, itemInputs);
+  final DatabaseService dbService = DatabaseService();
   
-  await DatabaseHelper.instance.saveFullOrder(
+  await dbService.saveFullOrder(
     prepared['customer'] as Customers, 
     prepared['items'] as List<Items>
   );
@@ -80,9 +88,22 @@ void saveToDatabase(CustomerInput customerInput, List<ItemInput> itemInputs) asy
 
 Future<void> confirmChange(int existingId, CustomerInput customerInput, List<ItemInput> itemInputs) async {
   final prepared = await _prepareOrderData(existingId, customerInput, itemInputs);
+  final DatabaseService dbService = DatabaseService();
   
-  await DatabaseHelper.instance.updateCustomerData(
+  await dbService.updateCustomerData(
     prepared['customer'] as Customers, 
     prepared['items'] as List<Items>
   );
+}
+
+Future<void> itemIsPurchased(Items item) async {
+  final DatabaseService dbService = DatabaseService();
+
+  // Tentukan status baru (Toggle): jika 1 jadi 0, jika 0 jadi 1
+  int newStatus = (item.is_purchased == 1) ? 0 : 1;
+
+  // Gunakan copyWith agar ID dan data lainnya tetap sama, hanya status yang berubah
+  final updatedItem = item.copyWith(is_purchased: newStatus);
+
+  await dbService.isPurchaseTrue(updatedItem);
 }

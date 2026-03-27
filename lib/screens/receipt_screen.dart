@@ -4,7 +4,7 @@ import 'package:pinstruk/widgets/customer_header_delegate.dart';
 import 'package:pinstruk/widgets/item_card.dart';
 
 class ReceiptScreen extends StatefulWidget {
-  ReceiptScreen ({
+  const ReceiptScreen ({
     super.key,
   });
 

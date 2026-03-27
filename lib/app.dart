@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:pinstruk/screens/bucket_list_screen.dart';
 import 'package:pinstruk/screens/history_screen.dart';
 import 'package:pinstruk/screens/home_screen.dart';
+import 'package:pinstruk/screens/profile_screen.dart';
 
 class MyApp extends StatelessWidget{
   const MyApp({
@@ -33,7 +35,7 @@ class MyApp extends StatelessWidget{
           surfaceContainerHigh: Color(0xFF333333),
         ),
       ),
-      themeMode: ThemeMode.light,
+      themeMode: ThemeMode.dark,
       home: MyHomePage(),
     );
   }
@@ -54,13 +56,14 @@ class _MyHomePageState extends State<MyHomePage> {
   final List<Widget> _pages = const [
     HomeScreen(),
     HistoryScreen(),
+    BucketListScreen(),
+    ProfileScreen()
   ];
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: const Text('Home'),),
       body: _pages[_currentIndex],
       bottomNavigationBar: BottomNavigationBar(
         backgroundColor: cs.surfaceContainer,
@@ -70,6 +73,9 @@ class _MyHomePageState extends State<MyHomePage> {
             _currentIndex = index;
           });
         },
+        selectedItemColor: cs.primary, // Ikon yang aktif (Biru di dark mode)
+        unselectedItemColor: cs.onSurfaceVariant.withValues(alpha: 0.7), // Ikon tidak aktif
+        type: BottomNavigationBarType.fixed, // Memastikan background tidak berubah
         items: const[
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
@@ -77,7 +83,15 @@ class _MyHomePageState extends State<MyHomePage> {
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.history),
-            label: 'Stats'
+            label: 'History'
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.shopping_bag),
+            label: 'List'
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Me'
           ),
         ],
       ),

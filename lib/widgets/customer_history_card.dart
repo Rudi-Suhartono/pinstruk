@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:pinstruk/data/database_helper.dart';
+import 'package:pinstruk/data/database_service.dart';
 
 class CustomerHistoryCard extends StatelessWidget {
+  final DatabaseService _dbService = DatabaseService();
   final Map<String, dynamic> item;
-  final VoidCallback onTap;    // Remote untuk navigasi
-  final VoidCallback onDelete; // Remote untuk refresh UI
+  final VoidCallback onTap;
+  final VoidCallback onDelete;
 
-  const CustomerHistoryCard({
+  CustomerHistoryCard({
     super.key,
     required this.item,
     required this.onTap,
@@ -21,12 +22,12 @@ class CustomerHistoryCard extends StatelessWidget {
         title: Text(item['customer_name'] ?? '-'),
         subtitle: Text(item['customer_address'] ?? '-'),
         onTap: onTap,
-        trailing: DeleteCustomerDataButton(context),
+        trailing: deleteCustomerDataButton(context),
       ),
     );
   }
 
-  IconButton DeleteCustomerDataButton(BuildContext context) {
+  IconButton deleteCustomerDataButton(BuildContext context) {
     return IconButton(
       icon: const Icon(Icons.delete_sweep, color: Colors.redAccent),
       onPressed: () async {
@@ -46,7 +47,7 @@ class CustomerHistoryCard extends StatelessWidget {
         );
 
         if (confirm == true) {
-          await DatabaseHelper.instance.deleteCustomerData(item['id']);
+          await _dbService.deleteCustomerData(item['id']);
           onDelete(); // Panggil remote refresh-nya
         }
       },

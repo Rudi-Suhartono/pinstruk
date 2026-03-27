@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:pinstruk/data/database_helper.dart';
+import 'package:pinstruk/data/database_service.dart';
 import 'package:pinstruk/screens/receipt_image.dart';
 import 'package:pinstruk/widgets/customer_history_card.dart';
 
@@ -13,19 +13,22 @@ class HistoryScreen extends StatefulWidget{
 }
 
 class _HistoryScreenState extends State<HistoryScreen> {
-  // Fungsi untuk refresh data setelah dihapus
+  final DatabaseService _dbService = DatabaseService();
   void _refreshData() {
     setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold( // Gunakan Scaffold agar layout lebih stabil
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('History'),
+      ),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: FutureBuilder<List<Map<String, dynamic>>>(
-            future: DatabaseHelper.instance.getAllRecords(),
+            future: _dbService.getAllRecords(),
             builder: _loadContent,
           ),
         ),
@@ -82,9 +85,9 @@ class _ListOfCustomersState extends State<ListOfCustomers> {
               context, 
               MaterialPageRoute(builder: (context) => ReceiptImage(id: item['id'])),
             );
-            widget.onDelete(); // Refresh saat kembali dari detail
+            widget.onDelete();
           },
-          onDelete: widget.onDelete, // Teruskan fungsi refresh-nya
+          onDelete: widget.onDelete,
         );
       },
     );

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:pinstruk/data/database_helper.dart';
-import 'package:pinstruk/logic/struct_input.dart'; // Asumsi di sini ada fungsi confirmChange
+import 'package:pinstruk/data/database_service.dart';
+import 'package:pinstruk/logic/struct_input.dart';
 import 'package:pinstruk/widgets/customer_header_delegate.dart';
 import 'package:pinstruk/widgets/item_card.dart';
 
@@ -17,7 +17,7 @@ class EditReceiptScreen extends StatefulWidget {
 }
 
 class _EditReceiptScreenState extends State<EditReceiptScreen> {
-  // Inisialisasi awal agar tidak null saat build pertama kali
+  final DatabaseService _dbService = DatabaseService();
   List<ItemInput> _itemInputs = [];
   CustomerInput _customerInput = CustomerInput(); 
   bool isLoading = true;
@@ -29,11 +29,9 @@ class _EditReceiptScreenState extends State<EditReceiptScreen> {
   }
 
   Future<void> _loadData() async {
-    // 1. Ambil data dari DB berdasarkan ID
-    final data = await DatabaseHelper.instance.getRecordById(widget.customerId);
+    final data = await _dbService.getRecordById(widget.customerId);
 
     if (data != null) {
-      // Ambil list item dari database
       final List<dynamic> dbItems = data['items'] ?? [];
       
       setState(() {
@@ -46,6 +44,7 @@ class _EditReceiptScreenState extends State<EditReceiptScreen> {
         // 3. Map list items dari DB ke class ItemInput
         _itemInputs = dbItems.map((item) {
           return ItemInput(
+            isPurchased: item['is_purchased'] ?? 0,
             initialName: item['item_name'],
             initialQty: item['quantity'].toString(),
             initialPrice: item['price'].toString(),
@@ -132,12 +131,10 @@ class _EditReceiptScreenState extends State<EditReceiptScreen> {
                     minimumSize: const Size.fromHeight(50),
                   ),
                   onPressed: () async {
-                    // Panggil fungsi yang kita buat tadi
-                    // Pastikan fungsi ini sudah di-import dari logic/struct_input.dart
                     await confirmChange(widget.customerId, _customerInput, _itemInputs);
                     
                     if (mounted) {
-                      Navigator.pop(context, true); // Kirim 'true' sebagai sinyal data berubah
+                      Navigator.pop(context, true);
                     }
                   },
                   child: const Text('Simpan Perubahan')

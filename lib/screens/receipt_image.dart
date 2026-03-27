@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:pinstruk/data/database_helper.dart';
+import 'package:pinstruk/data/database_service.dart';
+import 'package:pinstruk/widgets/export_options_sheet.dart';
 import 'package:pinstruk/widgets/item_card_nowday_customer.dart';
 import 'package:pinstruk/logic/export_to_image.dart';
 
@@ -13,6 +14,7 @@ class ReceiptImage extends StatefulWidget {
 
 class _ReceiptImageState extends State<ReceiptImage> {
   final GlobalKey _globalKey = GlobalKey();
+  final DatabaseService _dbService = DatabaseService();
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +35,24 @@ class _ReceiptImageState extends State<ReceiptImage> {
           Container(
             padding: const EdgeInsets.all(16),
             child: ElevatedButton.icon(
-              onPressed: () => exportToImage(context, _globalKey),
+              onPressed: () {
+                ExportOptionsSheet.show(
+                  context,
+                  title: 'Cadangkan gambar',
+                  options: [
+                    ExportOption(
+                      icon: Icons.save_alt,
+                      title: 'Simpan ke Internal',
+                      onTap: () => exportToImage(context, _globalKey),
+                    ),
+                    ExportOption(
+                      icon: Icons.share,
+                      title: 'Kirim via WhatsApp / Lainnya',
+                      onTap: () => shareImage(context, _globalKey),
+                    ),
+                  ],
+                );
+              },
               icon: const Icon(Icons.save_alt),
               label: const Text('Export ke PNG'),
             ),
@@ -54,7 +73,7 @@ class _ReceiptImageState extends State<ReceiptImage> {
             padding: const EdgeInsets.all(16),
             color: cs.surface, // Pastikan ada background agar tidak transparan
             child: FutureBuilder<Map<String, dynamic>?>(
-              future: DatabaseHelper.instance.getRecordById(widget.id),
+              future: _dbService.getRecordById(widget.id),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return const Center(child: CircularProgressIndicator());
