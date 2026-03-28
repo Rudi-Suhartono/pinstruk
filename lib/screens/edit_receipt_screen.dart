@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pinstruk/data/database_service.dart';
 import 'package:pinstruk/logic/struct_input.dart';
+import 'package:pinstruk/screens/receipt_image.dart';
 import 'package:pinstruk/widgets/customer_header_delegate.dart';
 import 'package:pinstruk/widgets/item_card.dart';
 
@@ -132,6 +133,8 @@ class _EditReceiptScreenState extends State<EditReceiptScreen> {
                   ),
                   onPressed: () async {
                     await confirmChange(widget.customerId, _customerInput, _itemInputs);
+                    // ignore: use_build_context_synchronously
+                    Navigator.push(context, MaterialPageRoute(builder: (context) => ReceiptImage(id: widget.customerId)));
                   },
                   child: const Text('Simpan Perubahan')
                 ),
