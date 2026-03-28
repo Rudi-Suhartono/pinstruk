@@ -112,7 +112,7 @@ class DatabaseService {
       'items',
       where: 'date = ?',
       whereArgs: [date],
-      orderBy: 'is_purchased ASC',
+      orderBy: 'is_purchased ASC, item_name COLLATE NOCASE ASC',
     );
 
     return maps.map((map) => Items.fromMap(map)).toList();
