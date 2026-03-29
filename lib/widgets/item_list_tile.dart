@@ -35,8 +35,8 @@ class _ItemListTileState extends State<ItemListTile> {
       // 2. Akses data menggunakan titik (.), bukan kurung siku ['name']
       title: Text(
         (purchased == 1) 
-        ? "$customerName, $itemName, $qty. Sudah dibeli" 
-        : "$customerName, $itemName, $qty",
+        ? "$itemName, $qty, $customerName. Sudah dibeli" 
+        : "$itemName, $qty, $customerName",
         style: TextStyle(
           fontWeight: (purchased == 1) ? FontWeight.bold : FontWeight.normal,
           fontSize: 16
