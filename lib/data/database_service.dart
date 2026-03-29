@@ -108,12 +108,17 @@ class DatabaseService {
   Future<List<Items>> getItemsByDate(String date) async {
     final db = await _dbHelper.database;
     
-    final List<Map<String, dynamic>> maps = await db.query(
-      'items',
-      where: 'date = ?',
-      whereArgs: [date],
-      orderBy: 'is_purchased ASC, item_name COLLATE NOCASE ASC',
-    );
+    // Kita ambil semua kolom dari items (items.*) 
+    // dan hanya kolom customer_name dari tabel customers
+    final List<Map<String, dynamic>> maps = await db.rawQuery('''
+      SELECT 
+        items.*, 
+        customers.customer_name 
+      FROM items
+      INNER JOIN customers ON items.order_id = customers.id
+      WHERE items.date = ?
+      ORDER BY items.is_purchased ASC, items.item_name COLLATE NOCASE ASC
+    ''', [date]);
 
     return maps.map((map) => Items.fromMap(map)).toList();
   }
@@ -121,7 +126,6 @@ class DatabaseService {
   Future<void> isPurchaseTrue(Items item) async {
     final db = await _dbHelper.database;
 
-    // WAJIB pakai await di depan db.transaction
     await db.transaction((txn) async {
       await txn.update(
         'items',
@@ -140,5 +144,19 @@ class DatabaseService {
       where: 'id = ?',
       whereArgs: [customerId],
     );
+  }
+
+  Future<String> getCustomerName(int customerId) async {
+    final db = await _dbHelper.database;
+    final List<Map<String, dynamic>> maps = await db.query(
+      'customers',
+      where: 'id = ?',
+      whereArgs: [customerId],
+    );
+
+    if (maps.isNotEmpty) {
+      return maps.first['name']; // Sesuaikan dengan nama kolom di tabel customer kamu
+    }
+    return "Tanpa Nama";
   }
 }

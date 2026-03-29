@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pinstruk/data/database_service.dart';
-import 'package:pinstruk/logic/struct_input.dart';
 import 'package:pinstruk/models/database_model.dart';
+import 'package:pinstruk/widgets/item_list_tile.dart';
 
 class BucketListScreen extends StatefulWidget {
   const BucketListScreen({
@@ -80,29 +80,10 @@ class _BucketListScreenState extends State<BucketListScreen> {
           separatorBuilder: (context, index) => const Divider(height: 10),
           itemBuilder: (context, index) {
             final item = items[index]; // Sekarang 'item' adalah objek dari class Items
-            return ListTile(
-              leading: CircleAvatar(
-                backgroundColor: (item.is_purchased == 1) ? Colors.green : const Color.fromARGB(255, 234, 170, 51),
-                child: Text(
-                  (index + 1).toString(),
-                ),
-              ),
-              // 2. Akses data menggunakan titik (.), bukan kurung siku ['name']
-              title: Text(
-                (item.is_purchased == 1) ? "${item.item_name}, ${item.quantity}. Sudah dibeli" : "${item.item_name}, ${item.quantity}",
-                style: TextStyle(
-                  fontWeight: (item.is_purchased == 1) ? FontWeight.bold : FontWeight.normal,
-                  fontSize: 16
-                ),
-              ),
-              trailing: Icon(
-                Icons.shopping_bag,
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
-              onTap: () async {
-                itemIsPurchased(item);
-                _refresh();
-              },
+            return ItemListTile(
+              item: item, 
+              index: index, 
+              onRefresh: _refresh
             );
           },
         );

@@ -57,6 +57,7 @@ class Items {
   final int price;
   final String date;
   final int is_purchased;
+  final String? customerName;
 
   Items({
     this.id,
@@ -66,6 +67,7 @@ class Items {
     required this.price,
     required this.date,
     this.is_purchased = 0,
+    this.customerName,
   });
 
   Items copyWith({
@@ -76,6 +78,7 @@ class Items {
       int? price,
       String? date,
       int? is_purchased,
+      String? customerName,
     }) {
     return Items(
       id: id ?? this.id,
@@ -85,6 +88,7 @@ class Items {
       price: price ?? this.price,
       date: date ?? this.date,
       is_purchased: is_purchased ?? this.is_purchased,
+      customerName: customerName ?? this.customerName,
     );
   }
 
@@ -109,6 +113,7 @@ class Items {
       price: map['price'],
       date: map['date'], 
       is_purchased: map['is_purchased'] ?? 0,
+      customerName: map['customer_name'],
     );
   }
 }
