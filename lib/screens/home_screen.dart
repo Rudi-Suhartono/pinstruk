@@ -95,6 +95,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     );
                     _refresh(); // Refresh jika ada perubahan di halaman detail
                   },
+                  onDelete: _refresh,
                 );
               },
             );

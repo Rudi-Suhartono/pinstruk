@@ -14,9 +14,7 @@ class HistoryScreen extends StatefulWidget{
 
 class _HistoryScreenState extends State<HistoryScreen> {
   final DatabaseService _dbService = DatabaseService();
-  void _refreshData() {
-    setState(() {});
-  }
+  void _refreshData() {setState(() {});}
 
   @override
   Widget build(BuildContext context) {
