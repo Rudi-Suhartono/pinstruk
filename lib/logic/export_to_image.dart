@@ -82,7 +82,7 @@ Future<void> shareImage(
       final xFile = XFile(tempFile.path, name: fileName);
       
       final params = ShareParams(
-        text: 'Halo! Ini struk belanja PinStruk saya.',
+        text: 'Ini struk pinstruk.',
         subject: 'Struk Belanja',
         files: [xFile],
       );
