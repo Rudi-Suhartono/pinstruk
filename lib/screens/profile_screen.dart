@@ -88,30 +88,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   }
                 },
               ),
-              _buildMenuTile(
-                cs: cs, 
-                icon: Icons.upload_file, 
-                title: "Export ke CSV", 
-                subtitle: "Simpan database menjadi CSV", 
-                onTap: () async {
-                  ExportOptionsSheet.show(
-                    context,
-                    title: "Simpan ke CSV",
-                    options: [
-                      ExportOption(
-                        icon: Icons.save_alt, 
-                        title: "Simpan di Internal (Documents)", 
-                        onTap: () => saveCSVToInternal(context)
-                      ),
-                      ExportOption(
-                        icon: Icons.share, 
-                        title: "Kirim via WhatsApp / Lainnya",
-                        onTap: () => exportToCSV(context)
-                      )
-                    ]
-                  );
-                }
-              ),
               _eraseDatabase(cs: cs),
             ],
           ),

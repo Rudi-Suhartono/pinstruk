@@ -5,7 +5,6 @@ import 'package:path_provider/path_provider.dart';
 import 'package:pinstruk/data/database_service.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
-import 'package:csv/csv.dart';
 
 Future<void> exportDatabase(BuildContext context) async {
   try {
@@ -73,108 +72,6 @@ Future<void> saveToInternal(BuildContext context) async {
           SnackBar(content: Text('Berhasil! File ada di: $fullPath')),
         );
       }
-    }
-  } catch (e) {
-    if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gagal: $e')),
-      );
-    }
-  }
-}
-
-// ... import lainnya sudah benar
-Future<void> exportToCSV(BuildContext context) async {
-  try {
-    final dbService = DatabaseService();
-    List<Map<String, dynamic>> data = await dbService.getSpecificData();
-
-    if (data.isEmpty) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Tidak ada data untuk diekspor")),
-        );
-      }
-      return;
-    }
-
-    // 1. Konversi data ke String CSV menggunakan API baru (v8.0.0)
-    String csvData = convertToCsv(data);
-
-    // 2. Tulis string tersebut ke file sementara (XFile butuh path file asli)
-    final directory = await getApplicationDocumentsDirectory(); 
-    final path = "${directory.path}/data_pinstruk.csv";
-    final file = File(path);
-    await file.writeAsString(csvData); // PENTING: Tulis datanya dulu!
-
-    // 3. Siapkan XFile
-    final xFile = XFile(path, name: 'data_pinstruk.csv', mimeType: 'text/csv');
-
-    // 4. Gunakan API SharePlus terbaru (Tanpa Warning Deprecated)
-    final params = ShareParams(
-      text: 'Berikut adalah data ekspor PinStruk.',
-      subject: 'Ekspor Data CSV',
-      files: [xFile],
-    );
-    
-    // Memanggil via Singleton instance
-    await SharePlus.instance.share(params);
-
-  } catch (e) {
-    if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gagal: $e')),
-      );
-    }
-  }
-}
-
-String convertToCsv(List<Map<String, dynamic>> data) {
-  if (data.isEmpty) return "";
-
-  List<List<dynamic>> rows = [];
-  
-  // 1. Tambahkan Header
-  rows.add(data.first.keys.toList());
-
-  // 2. Tambahkan Data
-  for (var map in data) {
-    rows.add(map.values.toList());
-  }
-
-  // 3. Cara Baru di Versi 8.0.0
-  // Cukup panggil method encoder.convert() dari objek csv
-  return csv.encoder.convert(rows);
-}
-
-Future<void> saveCSVToInternal(BuildContext context) async {
-  try {
-    final dbService = DatabaseService();
-    List<Map<String, dynamic>> data = await dbService.getSpecificData();
-
-    if (data.isEmpty) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Tidak ada data untuk diekspor")),
-        );
-      }
-      return;
-    }
-
-    // 1. Konversi data ke String CSV menggunakan API baru (v8.0.0)
-    String csvData = convertToCsv(data);
-    String dirPath = '/storage/emulated/0/Documents';
-
-    final String fileName = 'data_pinstruk_${DateTime.now().millisecondsSinceEpoch}.csv';
-    final String filePath = join(dirPath, fileName);
-
-    final File file = File(filePath);
-    await file.writeAsString(csvData); // PENTING: Tulis datanya dulu!
-
-    if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gagal: $filePath')),
-      );
     }
   } catch (e) {
     if (context.mounted) {

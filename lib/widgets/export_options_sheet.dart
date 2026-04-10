@@ -50,14 +50,13 @@ class ExportOptionsSheet extends StatelessWidget {
           const SizedBox(height: 10),
           const Divider(),
           ...options.map((option) => ListTile(
-              leading: Icon(option.icon, color: cs.primary),
-              title: Text(option.title),
-              onTap: () {
-                Navigator.pop(context);
-                option.onTap();
-              },
-            )
-          ),
+                leading: Icon(option.icon, color: cs.primary),
+                title: Text(option.title),
+                onTap: () {
+                  Navigator.pop(context);
+                  option.onTap();
+                },
+              )),
         ],
       ),
     );

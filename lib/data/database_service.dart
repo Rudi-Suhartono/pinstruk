@@ -159,13 +159,4 @@ class DatabaseService {
     }
     return "Tanpa Nama";
   }
-
-  Future<List<Map<String, dynamic>>> getSpecificData() async {
-    final db = await _dbHelper.database;
-
-    return await db.query(
-      "customers",
-      columns: ['id', 'customer_name', 'customer_address', 'date', 'total_price'],
-    );
-  }
 }
