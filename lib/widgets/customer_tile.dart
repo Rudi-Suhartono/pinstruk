@@ -26,8 +26,6 @@ class CustomerTile extends StatefulWidget {
 class _CustomerTileState extends State<CustomerTile> {
   final DatabaseService _dbService = DatabaseService();
 
-  void _refresh() => setState(() {});
-
   @override
   Widget build(BuildContext context) {
     final bool isExported = widget.item['is_exported'] == 1;
