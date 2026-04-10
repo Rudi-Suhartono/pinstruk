@@ -54,6 +54,7 @@ Future<void> exportToImage(
 Future<void> shareImage(
   BuildContext context,
   GlobalKey globalKey,
+  String customerName
 ) async {
   try {
     // 1. Ambil bytes dari widget (Fungsi extract yang sudah kita buat)
@@ -82,7 +83,7 @@ Future<void> shareImage(
       final xFile = XFile(tempFile.path, name: fileName);
       
       final params = ShareParams(
-        text: 'Halo! Ini struk belanja PinStruk saya.',
+        text: customerName,
         subject: 'Struk Belanja',
         files: [xFile],
       );

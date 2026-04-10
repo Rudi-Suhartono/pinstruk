@@ -92,56 +92,76 @@ class _EditReceiptScreenState extends State<EditReceiptScreen> {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     
-    return Scaffold(
-      appBar: AppBar(title: const Text("Edit Barang Struk")),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _addNewItem,
-        child: const Icon(Icons.add_shopping_cart),
-      ),
-      body: CustomScrollView(
-        slivers: [
-          // Header Customer (Nama & Alamat)
-          SliverPersistentHeader(
-            delegate: CustomerHeaderDelegate(_customerInput),
-            pinned: true, // Opsional: agar header tetap terlihat saat scroll
-          ),
-
-          // Daftar Barang
-          SliverPadding(
-            padding: const EdgeInsets.all(16),
-            sliver: SliverList(
-              delegate: SliverChildBuilderDelegate(
-                (context, index) => ItemCard(
-                  key: ValueKey(_itemInputs[index]), // Tambahkan key agar list konsisten saat dihapus
-                  item: _itemInputs[index],
-                  index: index,
-                  onDelete: () => _handleRemoveItem(index),
-                ),
-                childCount: _itemInputs.length,
-              ),
+    return PopScope(
+      canPop: false, // Kita handle pop manual
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        Navigator.of(context).pop((false, false));
+      },
+      child: Scaffold(
+        appBar: AppBar(title: const Text("Edit Barang Struk")),
+        floatingActionButton: FloatingActionButton(
+          onPressed: _addNewItem,
+          child: const Icon(Icons.add_shopping_cart),
+        ),
+        body: CustomScrollView(
+          slivers: [
+            // Header Customer (Nama & Alamat)
+            SliverPersistentHeader(
+              delegate: CustomerHeaderDelegate(_customerInput),
+              pinned: true, // Opsional: agar header tetap terlihat saat scroll
             ),
-          ),
-
-          // Tombol Konfirmasi
-          if (_itemInputs.isNotEmpty) 
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 32),
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    minimumSize: const Size.fromHeight(50),
+      
+            // Daftar Barang
+            SliverPadding(
+              padding: const EdgeInsets.all(16),
+              sliver: SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (context, index) => ItemCard(
+                    key: ValueKey(_itemInputs[index]), // Tambahkan key agar list konsisten saat dihapus
+                    item: _itemInputs[index],
+                    index: index,
+                    onDelete: () => _handleRemoveItem(index),
                   ),
-                  onPressed: () async {
-                    await confirmChange(widget.customerId, _customerInput, _itemInputs);
-                    // ignore: use_build_context_synchronously
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => ReceiptImage(id: widget.customerId)));
-                  },
-                  child: const Text('Simpan Perubahan')
+                  childCount: _itemInputs.length,
                 ),
               ),
             ),
-        ],
+      
+            // Tombol Konfirmasi
+            if (_itemInputs.isNotEmpty) 
+              SliverToBoxAdapter(
+                child: Row(
+                  children: [
+                    navigationButton(context, 'Kembali', 16, 8, true, false),
+                    navigationButton(context, 'struk', 8, 16, true, true)
+                  ],
+                ),
+              )
+          ],
+        ),
       ),
+    );
+  }
+
+  Expanded navigationButton(
+    BuildContext context,
+    String buttonName,
+    double left,
+    double right,
+    bool result,
+    bool isReceipt
+  ) {
+    return Expanded(
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(left, 32, right, 0),
+        child: ElevatedButton(
+        onPressed: () async {
+          Navigator.of(context).pop((result,isReceipt));
+        }, 
+        child: Text(buttonName)
+      ),
+      )
     );
   }
 }

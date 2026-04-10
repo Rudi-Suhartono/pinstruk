@@ -15,24 +15,73 @@ class ReceiptImage extends StatefulWidget {
 class _ReceiptImageState extends State<ReceiptImage> {
   final GlobalKey _globalKey = GlobalKey();
   final DatabaseService _dbService = DatabaseService();
-  void _refresh() => setState(() {});
+
+  // 1. Simpan seluruh Map data, bukan cuma namanya saja
+  Map<String, dynamic>? _recordData;
+  bool _isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadData();
+  }
+
+  Future<void> _loadData() async {
+    // Ambil seluruh record sekaligus (termasuk nama dan items)
+    final data = await _dbService.getRecordById(widget.id);
+
+    if (!mounted) return;
+
+    if (data != null) {
+      setState(() {
+        _recordData = data;
+        _isLoading = false;
+      });
+    } else {
+      setState(() => _isLoading = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Data tidak ditemukan")),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
 
+    if (_isLoading) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+
+    // Jika data null setelah loading selesai
+    if (_recordData == null) {
+      return const Scaffold(body: Center(child: Text("Data Kosong")));
+    }
+
+    // Ambil nama dari _recordData agar aman (bisa kasih default value)
+    final String currentCustomerName = _recordData!['customer_name'] ?? 'Pelanggan';
+
     return Scaffold(
       appBar: AppBar(title: const Text('Detail Orderan')),
       body: Column(
         children: [
-          Container(
-            height: 40,
-          ),
-
+          const SizedBox(height: 40),
           Expanded(
-            child: _buildMainContent(cs),
+            child: SingleChildScrollView(
+              child: RepaintBoundary(
+                key: _globalKey,
+                child: Container(
+                  padding: const EdgeInsets.all(16),
+                  color: cs.surface,
+                  // Tampilkan data yang sudah ada di State, tidak perlu FutureBuilder lagi
+                  child: ItemCardNowdayCustomer(
+                    data: _recordData!, 
+                    items: _recordData!['items'] ?? [],
+                  ),
+                ),
+              ),
+            ),
           ),
-
           Container(
             padding: const EdgeInsets.all(16),
             child: ElevatedButton.icon(
@@ -45,63 +94,29 @@ class _ReceiptImageState extends State<ReceiptImage> {
                       icon: Icons.save_alt,
                       title: 'Simpan ke Internal',
                       onTap: () async {
-                        exportToImage(context, _globalKey);
+                        await exportToImage(context, _globalKey);
                         await _dbService.markAsExported(widget.id);
-                        _refresh();
+                        _loadData(); // Refresh data dari DB
                       },
                     ),
                     ExportOption(
                       icon: Icons.share,
-                      title: 'Kirim via WhatsApp / Lainnya',
+                      title: 'Kirim via WhatsApp',
                       onTap: () async {
-                        shareImage(context, _globalKey);
+                        // Gunakan variabel lokal yang sudah dipastikan isinya
+                        await shareImage(context, _globalKey, currentCustomerName);
                         await _dbService.markAsExported(widget.id);
-                        _refresh();
+                        _loadData();
                       },
                     ),
                   ],
                 );
-
               },
               icon: const Icon(Icons.save_alt),
               label: const Text('Export ke PNG'),
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildMainContent(ColorScheme cs) {
-    return SingleChildScrollView(
-      // Penting: RepaintBoundary harus membungkus SingleChildScrollView 
-      // agar bisa menangkap seluruh area scrollable.
-      child: SingleChildScrollView(
-        child: RepaintBoundary(
-          key: _globalKey,
-          child: Container(
-            padding: const EdgeInsets.all(16),
-            color: cs.surface, // Pastikan ada background agar tidak transparan
-            child: FutureBuilder<Map<String, dynamic>?>(
-              future: _dbService.getRecordById(widget.id),
-              builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(child: CircularProgressIndicator());
-                }
-                if (!snapshot.hasData || snapshot.data == null) {
-                  return const Text("Data Kosong");
-                }
-
-                final data = snapshot.data!;
-                final List items = data['items'];
-                
-                // Gunakan Column, JANGAN ListView di dalam sini 
-                // agar tingginya otomatis menyesuaikan jumlah item (unbounded height)
-                return ItemCardNowdayCustomer(data: data, items: items);
-              },
-            ),
-          ),
-        ),
       ),
     );
   }

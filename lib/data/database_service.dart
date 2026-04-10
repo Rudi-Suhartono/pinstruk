@@ -18,10 +18,10 @@ class DatabaseService {
     await _dbHelper.database;
   }
 
-  Future<void> saveFullOrder(Customers customer, List<Items> items) async {
+  Future<int> saveFullOrder(Customers customer, List<Items> items) async {
     final db = await _dbHelper.database;
 
-    await db.transaction((txn) async {
+    return await db.transaction((txn) async {
       // Masukkan customer dan ambil ID-nya
       int orderId = await txn.insert('customers', customer.toMap());
 
@@ -30,6 +30,8 @@ class DatabaseService {
         itemMap['order_id'] = orderId;
         await txn.insert('items', itemMap);
       }
+
+      return orderId;
     });
   }
 

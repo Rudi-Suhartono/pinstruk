@@ -76,11 +76,11 @@ Future<Map<String, dynamic>> _prepareOrderData(
   return {'customer': customer, 'items': items};
 }
 
-void saveToDatabase(CustomerInput customerInput, List<ItemInput> itemInputs) async {
+Future<int> saveToDatabase(CustomerInput customerInput, List<ItemInput> itemInputs) async {
   final prepared = await _prepareOrderData(null, customerInput, itemInputs);
   final DatabaseService dbService = DatabaseService();
   
-  await dbService.saveFullOrder(
+  return await dbService.saveFullOrder(
     prepared['customer'] as Customers, 
     prepared['items'] as List<Items>
   );

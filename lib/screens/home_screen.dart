@@ -36,8 +36,26 @@ class _HomeScreenState extends State<HomeScreen> {
                 width: double.infinity,
                 child: ElevatedButton.icon(
                   onPressed: () async {
-                    await Navigator.push(context, MaterialPageRoute(builder: (context) => ReceiptScreen()));
-                    _refresh(); // Refresh list setelah buat struk baru
+                    // 1. Berikan tipe data nullable record (int, int)?
+                    final (int, int)? resultData = await Navigator.push<(int, int)>(
+                      context, 
+                      MaterialPageRoute(builder: (context) => ReceiptScreen(onRefresh: _refresh))
+                    );
+
+                    // 2. Cek apakah resultData tidak null (User tidak menekan tombol Back sistem)
+                    if (resultData != null) {
+                      final (result, receivedId) = resultData;
+
+                      // Jika user menekan tombol 'Struk' (isOutput = 1)
+                      if (result != 0) {
+                        if (!context.mounted) return;
+                        await Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => ReceiptImage(id: receivedId))
+                        );
+                        _refresh();
+                      }
+                    }
                   },
                   icon: const Icon(Icons.add),
                   label: const Text('Buat struk'),
@@ -79,14 +97,25 @@ class _HomeScreenState extends State<HomeScreen> {
                   item: item,
                   index: index,
                   onActionPressed: () async {
-                    final result = await Navigator.push(
+                    final (bool, bool)? resultData = await Navigator.push<(bool,bool)>(
                         context, 
                         MaterialPageRoute(builder: (context) => EditReceiptScreen(customerId: item['id'])),
                     );
 
-                    if (result == true) {
-                      _refresh();
+                    if (resultData == null) return;
+                    final (result, isReceipt) = resultData;
+
+                    if (!result) return;
+                    print(isReceipt);
+                    if (isReceipt) {
+                      print('object1');
+                      await Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => ReceiptImage(id: item['id']))
+                      );
                     }
+
+                    _refresh();
                   },
                   onTap: () async {
                     await Navigator.push(
