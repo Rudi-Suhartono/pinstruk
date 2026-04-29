@@ -63,60 +63,61 @@ class _ReceiptImageState extends State<ReceiptImage> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Detail Orderan')),
-      body: Column(
-        children: [
-          const SizedBox(height: 40),
-          Expanded(
-            child: SingleChildScrollView(
-              child: RepaintBoundary(
-                key: _globalKey,
-                child: Container(
-                  padding: const EdgeInsets.all(16),
-                  color: cs.surface,
-                  // Tampilkan data yang sudah ada di State, tidak perlu FutureBuilder lagi
-                  child: ItemCardNowdayCustomer(
-                    data: _recordData!, 
-                    items: _recordData!['items'] ?? [],
+      body: SafeArea(
+        child: Column(
+          children: [
+            const SizedBox(height: 40),
+            Expanded(
+              child: SingleChildScrollView(
+                child: RepaintBoundary(
+                  key: _globalKey,
+                  child: Container(
+                    padding: const EdgeInsets.all(16),
+                    color: cs.surface,
+                    // Tampilkan data yang sudah ada di State, tidak perlu FutureBuilder lagi
+                    child: ItemCardNowdayCustomer(
+                      data: _recordData!, 
+                      items: _recordData!['items'] ?? [],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          Container(
-            padding: const EdgeInsets.all(16),
-            child: ElevatedButton.icon(
-              onPressed: () {
-                ExportOptionsSheet.show(
-                  context,
-                  title: 'Cadangkan gambar',
-                  options: [
-                    ExportOption(
-                      icon: Icons.save_alt,
-                      title: 'Simpan ke Internal',
-                      onTap: () async {
-                        await exportToImage(context, _globalKey);
-                        await _dbService.markAsExported(widget.id);
-                        _loadData(); // Refresh data dari DB
-                      },
-                    ),
-                    ExportOption(
-                      icon: Icons.share,
-                      title: 'Kirim via WhatsApp',
-                      onTap: () async {
-                        // Gunakan variabel lokal yang sudah dipastikan isinya
-                        await shareImage(context, _globalKey, currentCustomerName);
-                        await _dbService.markAsExported(widget.id);
-                        _loadData();
-                      },
-                    ),
-                  ],
-                );
-              },
-              icon: const Icon(Icons.save_alt),
-              label: const Text('Export ke PNG'),
+            Container(
+              padding: const EdgeInsets.all(16),
+              child: ElevatedButton.icon(
+                onPressed: () {
+                  ExportOptionsSheet.show(
+                    context,
+                    title: 'Cadangkan gambar',
+                    options: [
+                      ExportOption(
+                        icon: Icons.save_alt,
+                        title: 'Simpan ke Internal',
+                        onTap: () async {
+                          await exportToImage(context, _globalKey);
+                          await _dbService.markAsExported(widget.id);
+                          _loadData(); // Refresh data dari DB
+                        },
+                      ),
+                      ExportOption(
+                        icon: Icons.share,
+                        title: 'Kirim via WhatsApp',
+                        onTap: () async {
+                          await shareImage(context, _globalKey, currentCustomerName);
+                          await _dbService.markAsExported(widget.id);
+                          _loadData();
+                        },
+                      ),
+                    ],
+                  );
+                },
+                icon: const Icon(Icons.save_alt),
+                label: const Text('Export ke PNG'),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

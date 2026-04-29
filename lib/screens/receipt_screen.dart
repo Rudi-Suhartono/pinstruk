@@ -56,34 +56,36 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
           onPressed: _addNewItem,
           child: const Icon(Icons.add_shopping_cart),
         ),
-        body: CustomScrollView(
-          slivers: [
-            SliverPersistentHeader(
-              delegate: CustomerHeaderDelegate(_customerInput)
-            ),
-            SliverPadding(
-              padding: const EdgeInsets.all(16),
-              sliver: SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) => ItemCard(
-                    item: _itemInputs[index],
-                    index: index,
-                    onDelete: () => _handleRemoveItem(index),
+        body: SafeArea(
+          child: CustomScrollView(
+            slivers: [
+              SliverPersistentHeader(
+                delegate: CustomerHeaderDelegate(_customerInput)
+              ),
+              SliverPadding(
+                padding: const EdgeInsets.all(16),
+                sliver: SliverList(
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) => ItemCard(
+                      item: _itemInputs[index],
+                      index: index,
+                      onDelete: () => _handleRemoveItem(index),
+                    ),
+                    childCount: _itemInputs.length,
                   ),
-                  childCount: _itemInputs.length,
                 ),
               ),
-            ),
-            if(_itemInputs.isNotEmpty) 
-            SliverToBoxAdapter(
-              child: Row(
-                children: [
-                  receiptButton(context, 'Kembali', 0),
-                  receiptButton(context, 'Struk', 1),
-                ],
+              if(_itemInputs.isNotEmpty) 
+              SliverToBoxAdapter(
+                child: Row(
+                  children: [
+                    receiptButton(context, 'Kembali', 0),
+                    receiptButton(context, 'Struk', 1),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

@@ -103,41 +103,43 @@ class _EditReceiptScreenState extends State<EditReceiptScreen> {
           onPressed: _addNewItem,
           child: const Icon(Icons.add_shopping_cart),
         ),
-        body: CustomScrollView(
-          slivers: [
-            // Header Customer (Nama & Alamat)
-            SliverPersistentHeader(
-              delegate: CustomerHeaderDelegate(_customerInput),
-              pinned: true, // Opsional: agar header tetap terlihat saat scroll
-            ),
-      
-            // Daftar Barang
-            SliverPadding(
-              padding: const EdgeInsets.all(16),
-              sliver: SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, index) => ItemCard(
-                    key: ValueKey(_itemInputs[index]), // Tambahkan key agar list konsisten saat dihapus
-                    item: _itemInputs[index],
-                    index: index,
-                    onDelete: () => _handleRemoveItem(index),
+        body: SafeArea(
+          child: CustomScrollView(
+            slivers: [
+              // Header Customer (Nama & Alamat)
+              SliverPersistentHeader(
+                delegate: CustomerHeaderDelegate(_customerInput),
+                pinned: true, // Opsional: agar header tetap terlihat saat scroll
+              ),
+                
+              // Daftar Barang
+              SliverPadding(
+                padding: const EdgeInsets.all(16),
+                sliver: SliverList(
+                  delegate: SliverChildBuilderDelegate(
+                    (context, index) => ItemCard(
+                      key: ValueKey(_itemInputs[index]), // Tambahkan key agar list konsisten saat dihapus
+                      item: _itemInputs[index],
+                      index: index,
+                      onDelete: () => _handleRemoveItem(index),
+                    ),
+                    childCount: _itemInputs.length,
                   ),
-                  childCount: _itemInputs.length,
                 ),
               ),
-            ),
-      
-            // Tombol Konfirmasi
-            if (_itemInputs.isNotEmpty) 
-              SliverToBoxAdapter(
-                child: Row(
-                  children: [
-                    navigationButton(context, 'Kembali', 16, 8, true, false),
-                    navigationButton(context, 'struk', 8, 16, true, true)
-                  ],
-                ),
-              )
-          ],
+                
+              // Tombol Konfirmasi
+              if (_itemInputs.isNotEmpty) 
+                SliverToBoxAdapter(
+                  child: Row(
+                    children: [
+                      navigationButton(context, 'Kembali', 16, 8, true, false),
+                      navigationButton(context, 'struk', 8, 16, true, true)
+                    ],
+                  ),
+                )
+            ],
+          ),
         ),
       ),
     );
@@ -156,6 +158,7 @@ class _EditReceiptScreenState extends State<EditReceiptScreen> {
         padding: EdgeInsets.fromLTRB(left, 32, right, 0),
         child: ElevatedButton(
         onPressed: () async {
+          await confirmChange(widget.customerId, _customerInput, _itemInputs);
           Navigator.of(context).pop((result,isReceipt));
         }, 
         child: Text(buttonName)

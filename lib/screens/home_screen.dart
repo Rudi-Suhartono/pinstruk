@@ -106,9 +106,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     final (result, isReceipt) = resultData;
 
                     if (!result) return;
-                    print(isReceipt);
+                    if (!context.mounted) return;
                     if (isReceipt) {
-                      print('object1');
                       await Navigator.push(
                         context,
                         MaterialPageRoute(builder: (context) => ReceiptImage(id: item['id']))

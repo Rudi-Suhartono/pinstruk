@@ -32,22 +32,24 @@ class _BucketListScreenState extends State<BucketListScreen> {
           ),
         ],
       ),
-      body: Container(
-        margin: const EdgeInsets.all(12),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: Container(
-            decoration: BoxDecoration(
-              color: cs.surfaceContainer,
-            ),
-            child: Column(
-              children: [
-                Expanded(
-                  child: _buildTileList(
-                    nowDate: nowDate,
+      body: SafeArea(
+        child: Container(
+          margin: const EdgeInsets.all(12),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Container(
+              decoration: BoxDecoration(
+                color: cs.surfaceContainer,
+              ),
+              child: Column(
+                children: [
+                  Expanded(
+                    child: _buildTileList(
+                      nowDate: nowDate,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
