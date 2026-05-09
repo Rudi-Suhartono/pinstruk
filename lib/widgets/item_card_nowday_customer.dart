@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pinstruk/logic/currency_formatting.dart';
 
 class ItemCardNowdayCustomer extends StatelessWidget {
   final Map<String, dynamic> data;
@@ -48,14 +49,9 @@ class ItemCardNowdayCustomer extends StatelessWidget {
                         style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                       ),
                     ),
-                    Text(
-                        'Rp',
-                        textAlign: TextAlign.left,
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                    ),
                     Expanded(
                       flex: 3,
-                      child: Text("${item['price']}",
+                      child: Text(CurrencyFormatting.format(item['price']),
                         textAlign: TextAlign.right,
                         style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                       ),
@@ -75,7 +71,7 @@ class ItemCardNowdayCustomer extends StatelessWidget {
                 const Text("Total Harga:",
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
                 Text(
-                  "Rp ${data['total_price']}",
+                  CurrencyFormatting.format(data['total_price']),
                   style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w800,
