@@ -172,7 +172,7 @@ Future<void> saveCSVToInternal(BuildContext context) async {
 
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gagal: $filePath')),
+        SnackBar(content: Text('Berhasil: $filePath')),
       );
     }
   } catch (e) {
