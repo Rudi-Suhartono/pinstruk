@@ -49,6 +49,7 @@ class ItemCardNowdayCustomer extends StatelessWidget {
                         style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                       ),
                     ),
+                    Text('Rp', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),),
                     Expanded(
                       flex: 3,
                       child: Text(CurrencyFormatting.format(item['price']),
